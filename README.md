@@ -1,10 +1,18 @@
-Made a tiny web app – a Node.js server that shows the message ** Hey my app was deployed :) **.
-Wrote a Dockerfile – packaged the app into a Docker image so it runs the same anywhere.
-Created a Jenkins pipeline (Jenkinsfile) that runs automatically:
-Code → pulls the project from GitHub
-Build → runs npm install
-Docker Build → builds the Docker image
-Docker Push → uploads the image to Docker Hub
-Deploy → runs the app as a container
-The goal
-Automation. Instead of manually building and deploying the app, Jenkins does everything in one click — from code to a running container.
+# CI/CD Pipeline with Jenkins, Docker & AWS EC2
+A simple CI/CD project where every `git push` automatically builds a Docker image, pushes it to Docker Hub, and deploys a Node.js app using Jenkins on AWS EC2.
+## 📌 What This Project Does
+1. You push code to GitHub
+2. GitHub webhook triggers Jenkins
+3. Jenkins pulls the project and runs `npm install`
+4. Jenkins builds the Docker image
+5. Jenkins pushes the image to Docker Hub
+6. Jenkins deploys the app as a running container
+**No manual steps — fully automated.**
+## 🧰 Tools Used
+| Tool | Purpose |
+| Jenkins | Runs the CI/CD pipeline |
+| Docker | Builds & runs the Node.js app |
+| Docker Hub | Stores the built image |
+| AWS EC2 (Amazon Linux) | Hosts Jenkins + Docker |
+| GitHub | Stores code + triggers pipeline |
+| Node.js | The web app runtime |
